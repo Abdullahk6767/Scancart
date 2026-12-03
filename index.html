@@ -13,7 +13,7 @@ h2{font-size:19px} p.sub{font-size:13px;color:#888;margin:4px 0 12px}
 input{width:100%;padding:13px;border:1.5px solid #E6DDC8;border-radius:12px;background:#FFFEFB;outline:none;margin-bottom:10px;font-size:14px}
 input:focus{border-color:var(--olive)}
 .btn{width:100%;padding:14px;border:none;border-radius:14px;font-weight:700;cursor:pointer;font-size:15px}
-.btn-olive{background:var(--olive);color:#fff;box-shadow:0 4px 14px #5A7D2244} .btn-dark{background:var(--dark);color:#fff} .btn-line{background:#fff;border:1.5px solid var(--olive);color:var(--olive)}
+.btn-olive{background:var(--olive);color:#fff} .btn-dark{background:var(--dark);color:#fff} .btn-line{background:#fff;border:1.5px solid var(--olive);color:var(--olive)} .btn:disabled{opacity:.5}
 .row{display:flex;gap:10px} .row>*{flex:1}
 .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #E8DFC9}
 .qty{display:flex;align-items:center;gap:8px} .qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800}
@@ -23,97 +23,167 @@ input:focus{border-color:var(--olive)}
 .badge{background:#FFF3CD;color:#7A5A00;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
 .smallLink{font-size:12px;color:#888;text-align:center;margin-top:12px;cursor:pointer;text-decoration:underline}
 #reader{border-radius:16px;overflow:hidden;background:#000} .receipt{background:#fff;padding:18px;border:1px dashed #bbb;border-radius:4px} .receipt hr{border:none;border-top:1px dashed #ccc;margin:10px 0}
+/* Trolley Intro */
 #trolleyAnim{position:fixed;inset:0;background:linear-gradient(135deg,#5A7D22,#3E5A12);z-index:999;display:none;align-items:center;justify-content:center;flex-direction:column;overflow:hidden}
-#trolleyAnim.show{display:flex}
-.trolley-track{width:100%;position:relative;height:120px;overflow:hidden}
-.trolley{font-size:80px;position:absolute;top:0;right:-120px;animation:trolleyMove 1.8s ease-in forwards;filter:drop-shadow(0 10px 10px rgba(0,0,0,.3))}
-.trolley-wheel{position:absolute;bottom:0;left:0;width:100%;height:8px;background:rgba(255,255,255,.2);border-radius:10px}
-@keyframes trolleyMove{0%{right:-140px;transform:rotate(0deg)}60%{transform:rotate(-3deg)}100%{right:110%;transform:rotate(0deg)}}
-.anim-text{color:#fff;text-align:center;opacity:0;animation:textIn .6s .9s ease forwards}
-.anim-text h1{font-size:42px;letter-spacing:3px}
-.anim-text p{font-size:15px;opacity:.9;margin-top:6px;letter-spacing:1px}
-.anim-name{color:#fff;background:rgba(255,255,255,.18);padding:8px 18px;border-radius:20px;margin-top:14px;font-weight:700;opacity:0;animation:textIn .6s 1.2s ease forwards}
-@keyframes textIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-.loading-bar{width:180px;height:6px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:20px;overflow:hidden}
-.loading-bar div{height:100%;width:0;background:#fff;border-radius:10px;animation:load 1.8s ease forwards}
-@keyframes load{to{width:100%}}
+#trolleyAnim.show{display:flex} .trolley-track{width:100%;position:relative;height:120px;overflow:hidden} .trolley{font-size:80px;position:absolute;top:0;right:-120px;animation:trolleyMove 1.8s ease-in forwards} @keyframes trolleyMove{0%{right:-140px}100%{right:110%}}
+.anim-text{color:#fff;text-align:center;opacity:0;animation:textIn .6s .9s ease forwards} .anim-text h1{font-size:42px;letter-spacing:3px} .anim-name{color:#fff;background:rgba(255,255,255,.18);padding:8px 18px;border-radius:20px;margin-top:14px;font-weight:700;opacity:0;animation:textIn .6s 1.2s ease forwards} @keyframes textIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}} .loading-bar{width:180px;height:6px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:20px;overflow:hidden} .loading-bar div{height:100%;width:0;background:#fff;animation:load 1.8s ease forwards} @keyframes load{to{width:100%}}
+/* Order Placed Animation */
+#placedAnim{position:fixed;inset:0;background:linear-gradient(135deg,#5A7D22,#3E5A12);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
+#placedAnim.show{display:flex} .check{width:90px;height:90px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#5A7D22;animation:pop .5s ease} @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.placed-text{opacity:0;animation:textIn .5s .4s forwards} .placed-text h1{font-size:30px;margin:14px 0 6px}
+/* Tracking */
+.step{display:flex;gap:12px;padding:12px 0;border-left:3px solid #E8DFC9;margin-left:10px;padding-left:16px;position:relative} .step.done{border-color:var(--olive)} .step .dot{position:absolute;left:-11px;top:14px;width:20px;height:20px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:11px} .step.done .dot{background:var(--olive);color:#fff} .step.active .dot{background:#FFC107}
+.checkRow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed #E8DFC9} .checkRow input{width:22px;height:22px;accent-color:#5A7D22}
+.statusPill{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block} .s-placed{background:#E8F0FE;color:#1A56DB} .s-packed{background:#FEF3C7;color:#92400E} .s-counter{background:#D1FAE5;color:#065F46} .s-paid{background:#D1FAE5;color:#065F46}
 </style></head><body>
 
-<div id="trolleyAnim">
-<div class="trolley-track"><div class="trolley">🛒</div><div class="trolley-wheel"></div></div>
-<div class="anim-text"><h1>POCKET MART</h1><p>Scan • Pay • Go</p></div>
-<div class="anim-name" id="animName">Welcome, Rahul 👋</div>
-<div class="loading-bar"><div></div></div>
-</div>
+<div id="trolleyAnim"><div class="trolley-track"><div class="trolley">🛒</div></div><div class="anim-text"><h1>POCKET MART</h1><p>Scan • Pay • Go</p></div><div class="anim-name" id="animName">Welcome</div><div class="loading-bar"><div></div></div></div>
+
+<div id="placedAnim"><div class="check">✓</div><div class="placed-text"><h1>Order Placed!</h1><p id="placedOrderId">Order PM-1001</p><p style="opacity:.85;margin-top:6px">Staff is packing your order...</p></div></div>
 
 <header><div><b>🛒 Pocket Mart</b><div style="font-size:11px;opacity:.9">Trolley Free • Scan • Pay • Go</div></div><span id="topUser">Customer</span></header>
 <div class="wrap">
 
+<!-- CUSTOMER LOGIN -->
 <div id="screenCustomer" class="card">
 <div style="text-align:center;margin-bottom:12px"><div style="font-size:48px">🛒</div><h2>Welcome to Pocket Mart</h2><p class="sub">Shop without a trolley - Scan, Add to Cart, Pay & Go</p></div>
-<input id="custName" placeholder="Your Name - e.g. Rahul">
-<input id="custPhone" type="tel" placeholder="Phone Number - e.g. 98765 43210">
+<input id="custName" placeholder="Your Name - e.g. Rahul"><input id="custPhone" type="tel" placeholder="Phone Number - e.g. 98765 43210">
 <button class="btn btn-olive" onclick="startCustomer()">🛒 Start Shopping →</button>
 <p class="smallLink" onclick="showStaffLogin()">Are you Staff / Counter? Click here to Sign In →</p>
 </div>
 
+<!-- STAFF / COUNTER LOGIN -->
 <div id="screenLogin" class="card hide">
 <h2>Staff / Counter Login</h2><p class="sub">Login to manage items</p>
 <div class="tabs"><button id="tabStaff" class="active" onclick="switchRole('Staff')">👤 Staff</button><button id="tabCounter" onclick="switchRole('Counter')">🧾 Counter</button></div>
-<input id="loginId" placeholder="ID - S101 / C1">
-<input id="loginPin" type="password" placeholder="PIN - 1234">
+<input id="loginId" placeholder="ID - S101 / C1"><input id="loginPin" type="password" placeholder="PIN - 1234">
 <button class="btn btn-olive" onclick="login()">Sign In →</button>
 <p class="smallLink" onclick="backToCustomer()">← Back to Customer Shopping</p>
 </div>
 
+<!-- CUSTOMER SHOPPING -->
 <div id="screenMain" class="hide">
-<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-<div><small>Current Order</small><h2 id="orderId" style="color:var(--olive)">PM-1001</h2><span class="badge" id="orderStatus">● LIVE ORDER</span><div id="custInfo" style="font-size:12px;color:#666;margin-top:4px"></div></div>
-<button class="btn btn-line" style="width:auto;padding:10px 14px" onclick="newOrder()">+ New Order</button>
-</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><small>Current Order</small><h2 id="orderId" style="color:var(--olive)">PM-1001</h2><span class="badge">● LIVE ORDER</span><div id="custInfo" style="font-size:12px;color:#666;margin-top:4px"></div></div><button class="btn btn-line" style="width:auto;padding:10px 14px" onclick="newOrder()">+ New Order</button></div>
 <div class="row"><button class="btn btn-olive" onclick="showSection('scan')">📷 Scan Item</button><button class="btn btn-dark" onclick="showSection('items')">📦 Available Items</button></div><br>
 <div id="secScan" class="card"><h2>Scan Barcode</h2><p class="sub">Scan with camera, item will be added automatically</p><div id="reader"></div><div class="row" style="margin-top:10px"><button class="btn btn-olive" onclick="startScan()">Start Camera</button><button class="btn btn-line" onclick="stopScan()">Stop</button></div><div style="margin-top:12px"><input id="manualBarcode" placeholder="Enter Barcode / Item Name manually"><button class="btn btn-dark" onclick="addByCode()">Add to Cart</button></div><p id="scanMsg" style="font-size:13px;color:var(--olive);margin-top:8px"></p></div>
-<div id="secItems" class="card hide"><h2>Available Items</h2><p class="sub">Tap + Add to add items to your cart</p><div id="staffAddBox" class="hide"><input id="newName" placeholder="Item Name - e.g. Amul Milk 500ml"><input id="newPrice" type="number" placeholder="Price ₹"><input id="newBarcode" placeholder="Barcode - e.g. 89012345"><button class="btn btn-olive" onclick="addItem()">+ Add Item</button><br><br></div><div id="catalogList"></div></div>
-<div class="card"><h2>🛒 Your Cart <span id="cartCount">(0)</span></h2><div id="cartList"><p style="color:#999;font-size:13px;padding:10px 0">Cart is empty. Scan to add items.</p></div><div class="totalBox" style="margin-top:12px"><div><small>TOTAL TO PAY</small><h1 id="grandTotal">₹0</h1></div><div style="text-align:right;font-size:12px">Items: <b id="totalItems">0</b><br>Order: <b id="orderId2">PM-1001</b></div></div><button class="btn btn-dark" style="margin-top:12px" onclick="checkout()">Generate Receipt & Complete Order →</button></div>
-<div id="secReceipt" class="card hide"><h2>Receipt Generated ✅</h2><div class="receipt" id="receiptBox"></div><div class="row" style="margin-top:12px"><button class="btn btn-olive" onclick="downloadReceipt()">⬇️ Download Receipt</button><button class="btn btn-line" onclick="newCustomer()">New Customer →</button></div></div>
-<button class="btn btn-line" onclick="logout()" style="margin-top:4px">Logout / End Shopping</button>
+<div id="secItems" class="card hide"><h2>Available Items</h2><p class="sub">Tap + Add to add items to your cart</p><div id="staffAddBox" class="hide"><input id="newName" placeholder="Item Name"><input id="newPrice" type="number" placeholder="Price ₹"><input id="newBarcode" placeholder="Barcode"><button class="btn btn-olive" onclick="addItem()">+ Add Item</button><br><br></div><div id="catalogList"></div></div>
+<div class="card"><h2>🛒 Your Cart <span id="cartCount">(0)</span></h2><div id="cartList"></div><div class="totalBox" style="margin-top:12px"><div><small>TOTAL TO PAY</small><h1 id="grandTotal">₹0</h1></div><div style="text-align:right;font-size:12px">Items: <b id="totalItems">0</b><br>Order: <b id="orderId2">PM-1001</b></div></div><button class="btn btn-dark" style="margin-top:12px" onclick="placeOrder()">Place Order →</button><p style="font-size:12px;color:#888;text-align:center;margin-top:8px">After placing, you can track live packing status</p></div>
+<button class="btn btn-line" onclick="logout()">Logout / End Shopping</button>
+</div>
+
+<!-- CUSTOMER LIVE TRACKING -->
+<div id="screenTracking" class="hide">
+<div class="card"><div style="display:flex;justify-content:space-between"><div><small>Your Order</small><h2 id="trackOrderId">PM-1001</h2><div id="trackCustomer" style="font-size:12px;color:#666"></div></div><span id="trackPill" class="statusPill s-placed">ORDER PLACED</span></div>
+<div id="trackSteps" style="margin-top:14px"></div>
+<div class="totalBox" style="margin-top:12px"><div><small>TOTAL</small><h1 id="trackTotal">₹0</h1></div><div style="font-size:12px;text-align:right">Pay at Counter<br>when order is ready</div></div>
+<div id="trackItems" style="margin-top:12px"></div>
+<p id="trackMsg" style="font-size:13px;color:var(--olive);margin-top:10px;text-align:center">Staff is packing your order...</p>
+<button class="btn btn-olive" onclick="newCustomerOrder()" style="margin-top:12px">+ Shop Again - New Order</button>
 </div>
 </div>
 
+<!-- STAFF ORDERS -->
+<div id="screenStaff" class="hide">
+<div class="card"><h2>Orders to Pack</h2><p class="sub">Tap checklist to confirm each item, then confirm packed</p><div id="staffOrders"></div></div>
+<div class="card"><h2>Available Items</h2><div id="staffAddBox2"><input id="newName2" placeholder="Item Name"><input id="newPrice2" type="number" placeholder="Price ₹"><input id="newBarcode2" placeholder="Barcode"><button class="btn btn-olive" onclick="addItem2()">+ Add Item</button><br><br></div><div id="catalogList2"></div></div>
+<button class="btn btn-line" onclick="logout()">Logout</button>
+</div>
+
+<!-- COUNTER ORDERS -->
+<div id="screenCounter" class="hide">
+<div class="card"><h2>Counter Orders</h2><p class="sub">Only when order is At Counter, Payment & Receipt will unlock</p><div id="counterOrders"></div></div>
+<button class="btn btn-line" onclick="logout()">Logout</button>
+</div>
+
+</div>
+
 <script>
-let role='Staff', user='Customer', custName='', custPhone='', isStaff=false;
+let role='Staff', user='Customer', custName='', custPhone='', isStaff=false, currentOrderId=null;
 let orderNum=parseInt(localStorage.getItem('pm_order')||1001);
 let catalog=JSON.parse(localStorage.getItem('pm_catalog')||'[]');
 if(catalog.length==0){catalog=[{name:'Amul Milk 500ml',price:28,barcode:'8901030895486'},{name:'Maggi Noodles - 12 Pack',price:144,barcode:'8901030895123'}]; saveCatalog();}
-let cart=[]; let html5Qr=null; let lastReceiptHTML='';
+let cart=[]; let html5Qr=null;
+let orders=JSON.parse(localStorage.getItem('pm_orders')||'[]');
 function saveCatalog(){localStorage.setItem('pm_catalog',JSON.stringify(catalog));}
+function saveOrders(){localStorage.setItem('pm_orders',JSON.stringify(orders));}
+function getOrders(){orders=JSON.parse(localStorage.getItem('pm_orders')||'[]'); return orders;}
 function switchRole(r){role=r; document.getElementById('tabStaff').className=r=='Staff'?'active':''; document.getElementById('tabCounter').className=r=='Counter'?'active':'';}
 function showStaffLogin(){document.getElementById('screenCustomer').classList.add('hide'); document.getElementById('screenLogin').classList.remove('hide');}
 function backToCustomer(){document.getElementById('screenLogin').classList.add('hide'); document.getElementById('screenCustomer').classList.remove('hide');}
-function startCustomer(){
-custName=document.getElementById('custName').value.trim()||'Guest Customer'; custPhone=document.getElementById('custPhone').value.trim()||'-'; user='Customer • '+custName;
-document.getElementById('animName').innerText='Welcome, '+custName+' 👋';
-let anim=document.getElementById('trolleyAnim'); anim.classList.add('show');
-document.getElementById('screenCustomer').classList.add('hide');
-setTimeout(()=>{anim.classList.remove('show'); document.getElementById('topUser').innerText=custName; document.getElementById('screenMain').classList.remove('hide'); document.getElementById('custInfo').innerText=custName+' • '+custPhone; isStaff=false; renderAll();},2100);
-}
-function login(){let id=document.getElementById('loginId').value.trim()||'S101'; user=role+' • '+id; isStaff=true; document.getElementById('topUser').innerText=user; document.getElementById('screenLogin').classList.add('hide'); document.getElementById('screenMain').classList.remove('hide'); document.getElementById('staffAddBox').classList.remove('hide'); renderAll();}
+function startCustomer(){custName=document.getElementById('custName').value.trim()||'Guest Customer'; custPhone=document.getElementById('custPhone').value.trim()||'-'; user='Customer • '+custName; document.getElementById('animName').innerText='Welcome, '+custName+' 👋'; let a=document.getElementById('trolleyAnim'); a.classList.add('show'); document.getElementById('screenCustomer').classList.add('hide'); setTimeout(()=>{a.classList.remove('show'); document.getElementById('topUser').innerText=custName; document.getElementById('screenMain').classList.remove('hide'); document.getElementById('custInfo').innerText=custName+' • '+custPhone; renderAll();},2100);}
+function login(){let id=document.getElementById('loginId').value.trim()||'S101'; user=role+' • '+id; document.getElementById('topUser').innerText=user; document.getElementById('screenLogin').classList.add('hide'); if(role=='Staff'){isStaff=true; document.getElementById('screenStaff').classList.remove('hide'); renderStaff();} else {document.getElementById('screenCounter').classList.remove('hide'); renderCounter();}}
 function logout(){location.reload();} function newCustomer(){location.reload();}
-function addItem(){let n=document.getElementById('newName').value.trim(), p=parseFloat(document.getElementById('newPrice').value), b=document.getElementById('newBarcode').value.trim()||('PM'+Date.now().toString().slice(-6)); if(!n||!p) return alert('Please enter Name and Price'); catalog.push({name:n,price:p,barcode:b}); saveCatalog(); document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newBarcode').value=''; renderAll();}
-function deleteItem(i){if(!isStaff) return alert('Staff login is required to delete'); if(confirm('Delete this item?')){catalog.splice(i,1); saveCatalog(); renderAll();}}
-function renderAll(){let cl=document.getElementById('catalogList'); cl.innerHTML=catalog.map((it,i)=>`<div class="item"><div style="width:48px;height:48px;background:#EAF0DC;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">🧃</div><div style="flex:1"><b>${it.name}</b><br><small>₹${it.price} • ${it.barcode}</small></div><button class="btn btn-olive" style="width:auto;padding:8px 12px" onclick="addToCart(${i})">+ Add</button>${isStaff?`<button class="del" onclick="deleteItem(${i})">Delete</button>`:''}</div>`).join('');
+function newCustomerOrder(){document.getElementById('screenTracking').classList.add('hide'); document.getElementById('screenMain').classList.remove('hide'); cart=[]; newOrder(); renderAll();}
+function addItem(){let n=document.getElementById('newName').value.trim(),p=parseFloat(document.getElementById('newPrice').value),b=document.getElementById('newBarcode').value.trim()||('PM'+Date.now().toString().slice(-6)); if(!n||!p) return alert('Please enter Name and Price'); catalog.push({name:n,price:p,barcode:b}); saveCatalog(); renderAll();}
+function addItem2(){let n=document.getElementById('newName2').value.trim(),p=parseFloat(document.getElementById('newPrice2').value),b=document.getElementById('newBarcode2').value.trim()||('PM'+Date.now().toString().slice(-6)); if(!n||!p) return alert('Please enter Name and Price'); catalog.push({name:n,price:p,barcode:b}); saveCatalog(); renderStaff();}
+function deleteItem(i){if(confirm('Delete this item?')){catalog.splice(i,1); saveCatalog(); renderAll(); renderStaff();}}
+function renderAll(){let cl=document.getElementById('catalogList'); if(cl) cl.innerHTML=catalog.map((it,i)=>`<div class="item"><div style="width:48px;height:48px;background:#EAF0DC;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">🧃</div><div style="flex:1"><b>${it.name}</b><br><small>₹${it.price} • ${it.barcode}</small></div><button class="btn btn-olive" style="width:auto;padding:8px 12px" onclick="addToCart(${i})">+ Add</button></div>`).join('');
 document.getElementById('orderId').innerText='PM-'+orderNum; document.getElementById('orderId2').innerText='PM-'+orderNum;
 let c=document.getElementById('cartList'); if(cart.length==0) c.innerHTML='<p style="color:#999;font-size:13px;padding:10px 0">Cart is empty. Scan to add items.</p>'; else c.innerHTML=cart.map((it,i)=>`<div class="item"><div style="flex:1"><b>${it.name}</b><br><small>₹${it.price} x ${it.qty}</small></div><div class="qty"><button onclick="changeQty(${i},-1)">-</button><b>${it.qty}</b><button onclick="changeQty(${i},1)">+</button></div><b>₹${it.price*it.qty}</b><button class="del" onclick="removeCart(${i})">✕</button></div>`).join('');
 let total=cart.reduce((s,it)=>s+it.price*it.qty,0); document.getElementById('grandTotal').innerText='₹'+total; document.getElementById('cartCount').innerText='('+cart.reduce((s,it)=>s+it.qty,0)+')'; document.getElementById('totalItems').innerText=cart.reduce((s,it)=>s+it.qty,0);}
 function addToCart(idx){let it=catalog[idx]; let ex=cart.find(x=>x.barcode==it.barcode); if(ex) ex.qty++; else cart.push({...it,qty:1}); renderAll();}
 function changeQty(i,d){cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); renderAll();}
 function removeCart(i){cart.splice(i,1); renderAll();}
-function addByCode(){let code=document.getElementById('manualBarcode').value.trim().toLowerCase(); if(!code) return; let f=catalog.find(x=>x.barcode.toLowerCase()==code || x.name.toLowerCase().includes(code)); if(f){addToCart(catalog.indexOf(f)); document.getElementById('scanMsg').innerText='✅ Added: '+f.name;} else {document.getElementById('scanMsg').innerText='❌ Not found. Please ask Staff to add it.';} document.getElementById('manualBarcode').value='';}
+function addByCode(){let code=document.getElementById('manualBarcode').value.trim().toLowerCase(); if(!code) return; let f=catalog.find(x=>x.barcode.toLowerCase()==code||x.name.toLowerCase().includes(code)); if(f){addToCart(catalog.indexOf(f)); document.getElementById('scanMsg').innerText='✅ Added: '+f.name;} else document.getElementById('scanMsg').innerText='❌ Not found. Please ask Staff to add it.'; document.getElementById('manualBarcode').value='';}
 function showSection(s){document.getElementById('secScan').classList.toggle('hide',s!='scan'); document.getElementById('secItems').classList.toggle('hide',s!='items');}
-function startScan(){document.getElementById('scanMsg').innerText='Opening camera... Please allow access'; if(!html5Qr) html5Qr=new Html5Qrcode("reader"); html5Qr.start({facingMode:"environment"},{fps:10,qrbox:250},(decoded)=>{document.getElementById('manualBarcode').value=decoded; addByCode();}).catch(e=>{document.getElementById('scanMsg').innerText='Camera error: '+e;});}
+function startScan(){document.getElementById('scanMsg').innerText='Opening camera... Please allow access'; if(!html5Qr) html5Qr=new Html5Qrcode("reader"); html5Qr.start({facingMode:"environment"},{fps:10,qrbox:250},(d)=>{document.getElementById('manualBarcode').value=d; addByCode();}).catch(e=>{document.getElementById('scanMsg').innerText='Camera error: '+e;});}
 function stopScan(){if(html5Qr) html5Qr.stop().catch(()=>{});}
-function newOrder(){orderNum++; localStorage.setItem('pm_order',orderNum); cart=[]; document.getElementById('secReceipt').classList.add('hide'); renderAll();}
-function checkout(){if(cart.length==0) return alert('Cart is empty!'); let total=cart.reduce((s,it)=>s+it.price*it.qty,0); let rows=cart.map(it=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0"><span>${it.name} x ${it.qty}</span><b>₹${it.price*it.qty}</b></div>`).join(''); lastReceiptHTML=`<div style="text-align:center"><b style="font-size:20px;color:#5A7D22">POCKET MART</b><div style="font-size:12px;color:#888">Trolley Free Shopping</div></div><hr><div style="display:flex;justify-content:space-between;font-size:13px"><span>Order: <b>PM-${orderNum}</b></span><span>${new Date().toLocaleString()}</span></div><div style="font-size:13px">Customer: ${custName} • ${custPhone}<br>Cashier: ${user}</div><hr>${rows}<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b style="font-size:18px">₹${total}</b></div><div style="text-align:center;font-size:12px;color:#888;margin-top:10px">Thank you for shopping with Pocket Mart! 💚</div>`; document.getElementById('receiptBox').innerHTML=lastReceiptHTML; document.getElementById('secReceipt').classList.remove('hide'); document.getElementById('secReceipt').scrollIntoView({behavior:'smooth'});}
-function downloadReceipt(){let html=`<html><head><title>Receipt PM-${orderNum}</title><style>body{font-family:Arial;padding:20px;max-width:400px;margin:auto} hr{border:none;border-top:1px dashed #ccc;margin:10px 0}</style></head><body>${lastReceiptHTML}<br><button onclick="window.print()" style="padding:10px 20px;background:#5A7D22;color:#fff;border:none;border-radius:8px">Print Receipt</button></body></html>`; let blob=new Blob([html],{type:'text/html'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='PocketMart-Receipt-PM-'+orderNum+'.html'; a.click(); let w=window.open('','_blank'); w.document.write(html); w.document.close();}
+function newOrder(){orderNum++; localStorage.setItem('pm_order',orderNum); cart=[]; renderAll();}
+
+// === PLACE ORDER ===
+function placeOrder(){
+if(cart.length==0) return alert('Cart is empty!');
+let total=cart.reduce((s,it)=>s+it.price*it.qty,0);
+let order={id:'PM-'+orderNum, customer:custName, phone:custPhone, items:cart.map(it=>({...it, checked:false})), total:total, status:'PLACED', payment:'PENDING', time:new Date().toLocaleString()};
+orders=getOrders(); orders.push(order); saveOrders(); currentOrderId=order.id;
+document.getElementById('placedOrderId').innerText='Order '+order.id+' • ₹'+total;
+let anim=document.getElementById('placedAnim'); anim.classList.add('show');
+setTimeout(()=>{anim.classList.remove('show'); document.getElementById('screenMain').classList.add('hide'); document.getElementById('screenTracking').classList.remove('hide'); renderTracking();},2200);
+}
+
+// === CUSTOMER TRACKING ===
+function renderTracking(){
+let o=getOrders().find(x=>x.id==currentOrderId); if(!o) return;
+document.getElementById('trackOrderId').innerText=o.id; document.getElementById('trackCustomer').innerText=o.customer+' • '+o.phone; document.getElementById('trackTotal').innerText='₹'+o.total;
+let pill=document.getElementById('trackPill'); pill.innerText=o.status=='PLACED'?'ORDER PLACED':o.status=='PACKED'?'PACKED':o.status=='AT_COUNTER'?'AT COUNTER - READY TO PAY':o.status=='PAID'?'PAID - COMPLETED':o.status; pill.className='statusPill '+(o.status=='PLACED'?'s-placed':o.status=='PACKED'?'s-packed':'s-counter');
+let steps=[{k:'PLACED',t:'Order Placed',d:'Your order is received'},{k:'PACKED',t:'Packed',d:'Staff packed all items'},{k:'AT_COUNTER',t:'At Counter',d:'Your order is at the counter'},{k:'PAID',t:'Payment Done',d:'Pay at counter & collect'}];
+let orderIdx={PLACED:0,PACKED:1,AT_COUNTER:2,PAID:3}[o.status]||0;
+document.getElementById('trackSteps').innerHTML=steps.map((s,i)=>`<div class="step ${i<=orderIdx?'done':''} ${i==orderIdx?'active':''}"><span class="dot">${i<=orderIdx?'✓':'•'}</span><div><b>${s.t}</b><div style="font-size:12px;color:#888">${s.d}</div></div></div>`).join('');
+document.getElementById('trackItems').innerHTML='<b>Items</b>'+o.items.map(it=>`<div class="item"><div style="flex:1"><b>${it.name}</b><br><small>₹${it.price} x ${it.qty}</small></div><b>₹${it.price*it.qty}</b><span>${it.checked?'✅':''}</span></div>`).join('');
+document.getElementById('trackMsg').innerText=o.status=='PLACED'?'Staff is packing your order...':o.status=='PACKED'?'Packed! Moving to counter...':o.status=='AT_COUNTER'?'Your order is at the counter. Please go to counter to pay & collect.':o.status=='PAID'?'Payment done. Thank you for shopping with Pocket Mart!':'';
+}
+setInterval(()=>{if(!document.getElementById('screenTracking').classList.contains('hide')) renderTracking(); if(!document.getElementById('screenStaff').classList.contains('hide')) renderStaff(); if(!document.getElementById('screenCounter').classList.contains('hide')) renderCounter();},2000);
+
+// === STAFF ===
+function renderStaff(){
+let list=getOrders().filter(o=>o.status=='PLACED'||o.status=='PACKED');
+document.getElementById('staffOrders').innerHTML=list.length==0?'<p style="color:#999;font-size:13px">No orders to pack right now.</p>':list.map((o,oi)=>{
+let allChecked=o.items.every(it=>it.checked);
+return `<div style="border:1px solid #EDE6D3;border-radius:14px;padding:12px;margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${o.id}</b><span class="statusPill ${o.status=='PLACED'?'s-placed':'s-packed'}">${o.status}</span></div><div style="font-size:12px;color:#666;margin:4px 0">${o.customer} • ${o.phone} • ${o.time}</div>${o.items.map((it,ii)=>`<label class="checkRow"><input type="checkbox" ${it.checked?'checked':''} onchange="toggleCheck('${o.id}',${ii},this.checked)"><span style="flex:1">${it.name} x ${it.qty}</span><b>₹${it.price*it.qty}</b></label>`).join('')}<div style="display:flex;justify-content:space-between;margin-top:8px"><b>Total ₹${o.total}</b><span>${o.items.filter(x=>x.checked).length}/${o.items.length} packed</span></div><button class="btn btn-olive" style="margin-top:10px" ${!allChecked?'disabled':''} onclick="confirmPacked('${o.id}')">${o.status=='PACKED'?'✅ Already Packed':'Confirm Packed →'}</button>${!allChecked?'<p style="font-size:12px;color:#888;text-align:center;margin-top:6px">Tick all items to enable Confirm Packed</p>':''}</div>`}).join('');
+document.getElementById('catalogList2').innerHTML=catalog.map((it,i)=>`<div class="item"><div style="flex:1"><b>${it.name}</b><br><small>₹${it.price}</small></div><button class="del" onclick="deleteItem(${i})">Delete</button></div>`).join('');
+}
+function toggleCheck(orderId, itemIdx, val){let o=getOrders().find(x=>x.id==orderId); if(o){o.items[itemIdx].checked=val; saveOrders(); renderStaff();}}
+function confirmPacked(orderId){let o=getOrders().find(x=>x.id==orderId); if(o){o.status='PACKED'; saveOrders(); renderStaff(); alert('Order '+orderId+' marked as Packed!');}}
+
+// === COUNTER ===
+function renderCounter(){
+let list=getOrders().filter(o=>o.status=='PACKED'||o.status=='AT_COUNTER'||o.status=='PAID').slice().reverse();
+document.getElementById('counterOrders').innerHTML=list.length==0?'<p style="color:#999;font-size:13px">No orders at counter yet.</p>':list.map(o=>{
+let receiptHTML=`<div style="text-align:center"><b style="font-size:20px;color:#5A7D22">POCKET MART</b><div style="font-size:12px;color:#888">Trolley Free Shopping</div></div><hr><div style="display:flex;justify-content:space-between;font-size:13px"><span>Order: <b>${o.id}</b></span><span>${o.time}</span></div><div style="font-size:13px">Customer: ${o.customer} • ${o.phone}<br>Cashier: Counter</div><hr>${o.items.map(it=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0"><span>${it.name} x ${it.qty}</span><b>₹${it.price*it.qty}</b></div>`).join('')}<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b style="font-size:18px">₹${o.total}</b></div><div style="font-size:13px;margin-top:8px">Payment: ${o.payment} • ${o.payMethod||''}</div><div style="text-align:center;font-size:12px;color:#888;margin-top:10px">Thank you for shopping with Pocket Mart! 💚</div>`;
+return `<div style="border:1px solid #EDE6D3;border-radius:14px;padding:12px;margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${o.id}</b><span class="statusPill ${o.status=='PAID'?'s-paid':'s-counter'}">${o.status}</span></div><div style="font-size:12px;color:#666;margin:4px 0">${o.customer} • ${o.phone}</div>${o.items.map(it=>`<div class="item"><span style="flex:1">${it.name} x ${it.qty}</span><b>₹${it.price*it.qty}</b></div>`).join('')}<b>Total: ₹${o.total}</b>
+${o.status=='PACKED'?`<button class="btn btn-olive" style="margin-top:10px" onclick="markAtCounter('${o.id}')">Mark as At Counter →</button>`:''}
+${o.status=='AT_COUNTER'?`<div style="margin-top:10px"><div class="row"><button class="btn btn-olive" onclick="markPaid('${o.id}','Cash')">💵 Cash</button><button class="btn btn-dark" onclick="markPaid('${o.id}','UPI')">📱 UPI</button><button class="btn btn-line" onclick="markPaid('${o.id}','Card')">💳 Card</button></div><p style="font-size:12px;color:#888;text-align:center;margin-top:6px">Select payment method to complete</p></div>`:''}
+${o.status=='PAID'?`<div style="margin-top:10px"><div class="receipt" id="receipt-${o.id.replace('-','')}">${receiptHTML}</div><button class="btn btn-olive" style="margin-top:10px" onclick="downloadReceiptPDF('${o.id}')">⬇️ Download Receipt PDF</button></div>`:''}
+</div>`}).join('');
+}
+function markAtCounter(orderId){let o=getOrders().find(x=>x.id==orderId); if(o){o.status='AT_COUNTER'; saveOrders(); renderCounter();}}
+function markPaid(orderId, method){let o=getOrders().find(x=>x.id==orderId); if(o){o.status='PAID'; o.payment='PAID'; o.payMethod=method; saveOrders(); renderCounter();}}
+function downloadReceiptPDF(orderId){
+let o=getOrders().find(x=>x.id==orderId); if(!o) return;
+let receiptHTML=document.getElementById('receipt-'+orderId.replace('-','')).innerHTML;
+let html=`<html><head><title>Receipt ${o.id}</title><style>body{font-family:Arial;padding:20px;max-width:420px;margin:auto} hr{border:none;border-top:1px dashed #ccc;margin:10px 0} @media print{button{display:none}}</style></head><body>${receiptHTML}<br><button onclick="window.print()" style="padding:12px 24px;background:#5A7D22;color:#fff;border:none;border-radius:8px;font-weight:700">Print / Save as PDF</button><p style="font-size:12px;color:#888">In print dialog, choose Destination: Save as PDF</p></body></html>`;
+let blob=new Blob([html],{type:'text/html'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='PocketMart-Receipt-'+o.id+'.html'; a.click();
+let w=window.open('','_blank'); w.document.write(html); w.document.close();
+}
 renderAll();
 </script></body></html>
